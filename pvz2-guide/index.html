@@ -1,0 +1,1986 @@
+<!doctype html>
+<!-- pvz2-dex build: 2026-12-08 · Almanac & Seed Packet edition -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PvZ2 도감</title>
+<style>
+/* ============================================================
+   PvZ2 도감 — 알마낙 & 씨앗 패킷
+   ============================================================ */
+:root{
+  /* 잔디 */
+  --lawn1:#8cc44a; --lawn2:#74a83a; --lawn3:#5c8d2b;
+  /* 나무 */
+  --board1:#9a6a3c; --board2:#74492a; --board3:#57341a;
+  --frame:#42290f; --frame2:#2b1908;
+  /* 양피지 */
+  --paper:#f7efd8; --paper-hi:#fffbf0; --paper-lo:#eadcb8; --paper-3:#d9c79b;
+  /* 글자 */
+  --ink:#2c2416; --ink-soft:#6d5c3f; --ink-faint:#94815f;
+  --on-dark:#fff6de;
+  /* 포인트 */
+  --sun:#ffd53d; --sun-2:#f0ae13; --sun-ink:#4a3200;
+  --leaf:#4c9a2a; --leaf-2:#2f6a18;
+  --zombie:#7b4bc4;
+  --danger:#bf3327;
+  --line:#d6c39a;
+  --scrim:rgba(12,22,8,.62);
+  --shadow-card:0 1px 0 rgba(255,255,255,.5) inset, 0 3px 0 var(--frame2), 0 10px 14px -9px rgba(16,30,4,.7);
+  --shadow-panel:0 12px 26px -18px rgba(16,30,4,.8);
+  --font-d:Jua,Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-b:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-c:"Barlow Condensed",Jua,Pretendard,system-ui,sans-serif;
+  --font-n:"JetBrains Mono",Galmuri11,ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --lawn1:#17301c; --lawn2:#122618; --lawn3:#0c1b11;
+  --board1:#54341d; --board2:#3a2311; --board3:#26160a;
+  --frame:#100a04; --frame2:#000;
+  --paper:#231a11; --paper-hi:#2f2417; --paper-lo:#1a1209; --paper-3:#4a3823;
+  --ink:#f3e8ce; --ink-soft:#c3af8a; --ink-faint:#9d8967;
+  --on-dark:#fff6de;
+  --sun:#ffd451; --sun-2:#cd9309; --sun-ink:#2a1d00;
+  --leaf:#82cf68; --leaf-2:#3f8a2c;
+  --danger:#ef6d5d;
+  --line:#4a3823;
+  --scrim:rgba(0,0,0,.72);
+  --shadow-card:0 1px 0 rgba(255,255,255,.09) inset, 0 3px 0 #000, 0 12px 18px -12px rgba(0,0,0,.95);
+  --shadow-panel:0 16px 30px -20px rgba(0,0,0,.95);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --lawn1:#17301c; --lawn2:#122618; --lawn3:#0c1b11;
+    --board1:#54341d; --board2:#3a2311; --board3:#26160a;
+    --frame:#100a04; --frame2:#000;
+    --paper:#231a11; --paper-hi:#2f2417; --paper-lo:#1a1209; --paper-3:#4a3823;
+    --ink:#f3e8ce; --ink-soft:#c3af8a; --ink-faint:#9d8967;
+    --sun:#ffd451; --sun-2:#cd9309; --sun-ink:#2a1d00;
+    --leaf:#82cf68; --leaf-2:#3f8a2c;
+    --danger:#ef6d5d;
+    --line:#4a3823;
+    --scrim:rgba(0,0,0,.72);
+    --shadow-card:0 1px 0 rgba(255,255,255,.09) inset, 0 3px 0 #000, 0 12px 18px -12px rgba(0,0,0,.95);
+    --shadow-panel:0 16px 30px -20px rgba(0,0,0,.95);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;background:var(--lawn2)}
+body{
+  color:var(--ink);font-family:var(--font-b);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;position:relative;min-height:100%;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4,h5,p{margin:0}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.num{font-family:var(--font-n);font-variant-numeric:tabular-nums}
+
+/* 잔디 배경 */
+.lawn{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 55% at 82% -12%,rgba(255,232,150,.42) 0%,rgba(255,232,150,0) 62%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 24px,rgba(0,0,0,.055) 24px 48px),
+    linear-gradient(180deg,var(--lawn1) 0%,var(--lawn2) 46%,var(--lawn3) 100%);
+}
+:root[data-theme="dark"] .lawn{background:
+  radial-gradient(120% 50% at 78% -8%,rgba(120,170,255,.16) 0%,rgba(120,170,255,0) 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 24px,rgba(0,0,0,.09) 24px 48px),
+  linear-gradient(180deg,var(--lawn1),var(--lawn2) 50%,var(--lawn3))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .lawn{background:
+    radial-gradient(120% 50% at 78% -8%,rgba(120,170,255,.16) 0%,rgba(120,170,255,0) 60%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 24px,rgba(0,0,0,.09) 24px 48px),
+    linear-gradient(180deg,var(--lawn1),var(--lawn2) 50%,var(--lawn3))}
+}
+.app{max-width:1180px;margin:0 auto;padding-bottom:36px;position:relative}
+
+/* ============ 헤더 · 나무 간판 ============ */
+.masthead{padding:calc(env(safe-area-inset-top) + 12px) 12px 0}
+.board{
+  position:relative;display:flex;align-items:center;gap:11px;
+  padding:13px 15px 14px;border-radius:16px;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,.045) 2px 3px,rgba(0,0,0,0) 3px 11px),
+    radial-gradient(120% 160% at 18% 10%,rgba(255,222,150,.28),rgba(255,222,150,0) 55%),
+    linear-gradient(180deg,var(--board1),var(--board2) 58%,var(--board3));
+  border:2px solid var(--frame);
+  box-shadow:
+    inset 0 1px 0 rgba(255,232,190,.35),
+    inset 0 -4px 0 rgba(0,0,0,.28),
+    0 3px 0 var(--frame2),
+    0 14px 24px -14px rgba(12,26,4,.85);
+  overflow:hidden;
+}
+.board::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0));
+  pointer-events:none;
+}
+.nail{position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ffe6a8,#a97c33 62%,#5c3d12);
+  box-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}
+.nail.a{top:7px;left:7px}.nail.b{top:7px;right:7px}
+.nail.c{bottom:7px;left:7px}.nail.d{bottom:7px;right:7px}
+.sunmark{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.sunmark .rays{transform-origin:32px 32px;animation:sunspin 26s linear infinite}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.brand{min-width:0;flex:1}
+.brand h1{
+  font-family:var(--font-d);font-size:26px;line-height:1.05;letter-spacing:-.01em;
+  color:var(--on-dark);
+  text-shadow:0 2px 0 var(--frame2),0 0 14px rgba(255,214,90,.45);
+}
+.brand p{font-size:11.5px;margin-top:4px;color:rgba(255,246,222,.9);text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.sprig{position:absolute;right:-8px;bottom:-4px;width:112px;height:52px;opacity:.85;pointer-events:none}
+.lantern{
+  position:relative;z-index:1;width:40px;height:40px;flex:0 0 auto;border-radius:50%;
+  display:grid;place-items:center;font-size:17px;
+  background:radial-gradient(circle at 36% 30%,#fff5cf,#ffd75e 55%,#d59a12);
+  border:2px solid var(--frame);color:#4a3200;
+  box-shadow:inset 0 1px 0 #fffbe6,0 3px 0 var(--frame2),0 0 16px rgba(255,214,90,.45);
+}
+.lantern:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fffbe6,0 1px 0 var(--frame2)}
+.plates{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding:0 1px}
+.plate{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;padding:4px 9px;border-radius:8px;
+  color:var(--on-dark);background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.28));
+  border:1px solid rgba(255,246,222,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  white-space:nowrap;
+}
+.plate b{font-family:var(--font-n);color:var(--sun)}
+
+/* ============ 탭 ============ */
+.tabs{
+  position:sticky;top:0;z-index:40;display:flex;gap:6px;
+  margin-top:10px;padding:8px 12px 9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.07));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(0,0,0,.16);
+}
+.tab{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 8px;border-radius:11px;font-family:var(--font-d);font-size:13.5px;
+  color:rgba(255,246,222,.92);white-space:nowrap;
+  border:1.5px solid rgba(0,0,0,.22);
+  background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.3));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13);
+  transition:transform .1s ease;
+}
+.tab:active{transform:translateY(2px)}
+.tab .tab-n{
+  font-family:var(--font-n);font-size:9.5px;padding:1px 5px;border-radius:99px;
+  background:rgba(0,0,0,.32);color:inherit;line-height:1.5;
+}
+.tab[aria-selected="true"]{
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border-color:var(--frame);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--frame2),0 6px 10px -6px rgba(0,0,0,.6);
+  transform:translateY(-1px);
+}
+.tab[aria-selected="true"] .tab-n{background:var(--leaf);color:#fff}
+
+/* ============ 검색 · 필터 바 ============ */
+.bar{padding:12px 12px 2px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.searchrow{display:flex;gap:8px;align-items:stretch;min-width:0}
+.searchbox{
+  position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  padding:0 12px;border-radius:13px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:2px solid var(--frame);
+  box-shadow:inset 0 2px 5px rgba(90,60,20,.22),0 2px 0 var(--frame2);
+}
+:root[data-theme="dark"] .searchbox{box-shadow:inset 0 2px 6px rgba(0,0,0,.65),0 2px 0 var(--frame2)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .searchbox{box-shadow:inset 0 2px 6px rgba(0,0,0,.65),0 2px 0 var(--frame2)}
+}
+.searchbox svg{flex:0 0 auto;color:var(--ink-soft)}
+.searchbox input{
+  flex:1;min-width:0;border:0;background:transparent;outline:none;
+  padding:12px 0;font-size:15px;color:var(--ink);
+}
+.searchbox input::placeholder{color:var(--ink-faint)}
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none}
+.fbtn{
+  display:flex;align-items:center;gap:6px;padding:0 13px;border-radius:13px;font-family:var(--font-d);font-size:13.5px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper-lo));
+  border:2px solid var(--frame);color:var(--ink);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--frame2);white-space:nowrap;
+}
+.fbtn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 0 0 var(--frame2)}
+.fbtn[data-open="true"]{background:linear-gradient(180deg,#6bbf3f,#3f8a20);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.fcount{
+  font-family:var(--font-n);font-size:10px;min-width:17px;text-align:center;padding:1px 5px;border-radius:99px;
+  background:var(--sun);color:var(--sun-ink);border:1px solid rgba(120,80,0,.4);
+}
+.fbtn[data-open="true"] .fcount{background:#fff6de;color:#2f6a18}
+
+/* 가로 스크롤 패밀리 레일 */
+.railwrap{min-width:0;position:relative}
+.rail{
+  display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;min-width:0;
+  padding:2px 12px 6px;margin:0 -12px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  scroll-padding-left:12px;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail .chip{flex:0 0 auto}
+
+/* 필터 칩 */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px;line-height:1.2;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:1.5px solid var(--frame);color:var(--ink);white-space:nowrap;
+  box-shadow:0 2px 0 var(--frame2);
+  transition:transform .09s ease;
+}
+.chip:active{transform:translateY(2px);box-shadow:0 0 0 var(--frame2)}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(180deg,#6cbf3e,#3d8a1e);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3);
+  border-color:#2b5c12;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 #203f0c;
+}
+.chip .cd{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.chip .cn{font-family:var(--font-n);font-size:9.5px;opacity:.62}
+.chip[aria-pressed="true"] .cn{opacity:.9}
+
+/* 필터 패널 */
+.filters{display:none;padding:4px 12px 10px}
+.filters[data-open="true"]{display:block}
+.fgroup{margin-bottom:12px}
+.fgroup h4{
+  font-family:var(--font-c);font-size:12px;letter-spacing:.06em;font-weight:700;
+  color:var(--on-dark);text-shadow:0 1px 0 rgba(0,0,0,.45);margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.fgroup h4::after{content:"";flex:1;height:1px;background:rgba(255,246,222,.28)}
+.filters .chip{font-size:11px;padding:4px 8px;box-shadow:0 1px 0 var(--frame2)}
+.filters .chiprow{gap:5px}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.resetall{
+  font-size:11.5px;color:var(--on-dark);text-shadow:0 1px 0 rgba(0,0,0,.4);
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;
+  border:1px dashed rgba(255,246,222,.5);
+}
+
+/* 결과 바 */
+.resbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:8px 14px 6px;color:var(--on-dark);text-shadow:0 1px 0 rgba(0,0,0,.4);
+  font-size:11.5px;min-width:0;
+}
+.resbar .rcount b{font-family:var(--font-n);font-size:13px;color:var(--sun)}
+.viewtoggle{
+  display:inline-flex;gap:2px;padding:2px;border-radius:10px;
+  background:rgba(0,0,0,.24);border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);
+}
+.vt{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:5px 9px;border-radius:7px;
+  color:rgba(255,246,222,.85);font-weight:600;
+}
+.vt[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));color:var(--ink);
+  box-shadow:0 1px 0 rgba(0,0,0,.4);
+}
+.flexrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.sortsel{
+  border:1.5px solid var(--frame);background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border-radius:9px;padding:5px 7px;font-size:11.5px;color:var(--ink);max-width:172px;
+  box-shadow:0 2px 0 var(--frame2);
+}
+.activefilters{display:flex;gap:5px;flex-wrap:wrap;padding:0 14px 6px}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:3px 8px;border-radius:99px;
+  background:rgba(255,246,222,.92);color:#2f5a14;border:1px solid rgba(0,0,0,.25);font-weight:600;
+}
+.pill b{font-weight:700}
+
+.dex-wrap{display:block;min-width:0}
+.dex-main{min-width:0}
+
+/* ============ 씨앗 패킷 카드 ============ */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(99px,1fr));
+  gap:11px 8px;padding:4px 14px 30px;min-width:0;
+}
+.packet{
+  position:relative;display:flex;flex-direction:column;min-width:0;text-align:center;
+  border-radius:9px 9px 7px 7px;padding:0;
+  background:linear-gradient(180deg,var(--paper-hi) 0%,var(--paper) 62%,var(--paper-lo) 100%);
+  border:2px solid var(--frame);
+  box-shadow:var(--shadow-card);
+  transition:transform .1s ease,box-shadow .1s ease;
+  -webkit-user-select:none;user-select:none;
+}
+.packet::after{
+  content:"";position:absolute;left:5px;right:5px;bottom:2px;height:1px;border-radius:1px;
+  background:rgba(0,0,0,.12);pointer-events:none;
+}
+@media (hover:hover){
+  .packet:hover{transform:translateY(-2px);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 5px 0 var(--frame2),0 16px 18px -12px rgba(16,30,4,.8)}
+}
+.packet:active{transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 0 0 var(--frame2),0 2px 4px -2px rgba(16,30,4,.6)}
+.packet.pinch{animation:pinch .2s ease}
+@keyframes pinch{0%{transform:translateY(0) scale(1)}42%{transform:translateY(3px) scale(.965)}100%{transform:translateY(0) scale(1)}}
+.pk-band{
+  display:flex;align-items:center;justify-content:center;
+  height:15px;border-radius:6px 6px 0 0;overflow:hidden;
+  font-family:var(--font-c);font-size:9.5px;letter-spacing:.02em;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.55);white-space:nowrap;text-overflow:ellipsis;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pk-art{
+  position:relative;display:block;aspect-ratio:1/1;margin:3px 3px 0;border-radius:4px;overflow:hidden;
+  background:#cfe0a0;
+  box-shadow:inset 0 0 0 1px rgba(60,40,10,.3),inset 0 2px 6px rgba(0,0,0,.16);
+}
+.art{position:absolute;inset:0;display:block;overflow:hidden;background:#cfe0a0}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.spr{position:absolute;inset:0;display:block;background-repeat:no-repeat;transition:transform .12s ease}
+.packet:active .spr{transform:scale(.95)}
+.pk-plate{
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  height:43px;padding:0 4px;min-width:0;overflow:hidden;
+}
+.pk-name{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-family:var(--font-d);font-size:11.5px;line-height:1.16;color:var(--ink);
+  word-break:keep-all;
+}
+.pk-en{
+  display:block;font-family:var(--font-c);font-size:9px;letter-spacing:.03em;line-height:1.3;
+  color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;
+}
+.pk-sun{
+  position:absolute;top:-7px;left:-6px;z-index:3;display:inline-flex;align-items:center;gap:2px;
+  padding:1px 6px 1px 3px;border-radius:99px;font-family:var(--font-n);font-size:10px;font-weight:700;
+  color:var(--sun-ink);background:linear-gradient(180deg,#ffe98b,#ffcf33 55%,#eda70a);
+  border:1.5px solid #8a5a05;
+  box-shadow:0 2px 0 #7a4d00,0 4px 7px -3px rgba(0,0,0,.55),inset 0 1px 0 #fff8d0;
+}
+.pk-sun svg{width:9px;height:9px;flex:0 0 auto}
+.pk-tier{
+  position:absolute;top:-7px;right:-6px;z-index:3;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--font-c);font-size:12px;font-weight:700;color:#fff;
+  border:1.5px solid rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(0,0,0,.35);
+  box-shadow:0 2px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.t-S{background:linear-gradient(180deg,#f0604f,#b81f16)}
+.t-A{background:linear-gradient(180deg,#f6b455,#cf7a0c)}
+.t-B{background:linear-gradient(180deg,#63aee8,#2a6ea8)}
+.t-C{background:linear-gradient(180deg,#8aa08d,#5b7060)}
+.t-D{background:linear-gradient(180deg,#b0bcae,#7f8c80)}
+.pk-new{
+  position:absolute;left:2px;bottom:2px;z-index:2;
+  font-family:var(--font-c);font-size:8px;font-weight:700;letter-spacing:.06em;
+  padding:0 4px;border-radius:3px;color:#fff;background:linear-gradient(180deg,#e8503f,#ae2118);
+  box-shadow:0 1px 2px rgba(0,0,0,.45);
+}
+.empty{
+  padding:44px 22px;text-align:center;color:var(--on-dark);
+  text-shadow:0 1px 0 rgba(0,0,0,.4);font-size:13px;line-height:1.75;
+}
+.empty b{display:block;font-family:var(--font-d);font-size:18px;color:#fff6de;margin-bottom:7px}
+.empty .btn{margin-top:12px}
+
+/* ============ 표 ============ */
+.tablewrap{padding:0 14px 30px;overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+.ctable{
+  width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px;min-width:520px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:2px solid var(--frame);border-radius:12px;overflow:hidden;
+  box-shadow:0 3px 0 var(--frame2),var(--shadow-panel);
+}
+.ctable thead th{
+  text-align:left;font-family:var(--font-c);font-size:11px;letter-spacing:.05em;font-weight:700;
+  color:#fff6de;background:linear-gradient(180deg,var(--board1),var(--board2));
+  padding:8px;border-bottom:2px solid var(--frame);white-space:nowrap;
+}
+.ctable tbody tr{cursor:pointer;background:rgba(255,255,255,.25)}
+.ctable tbody tr:nth-child(even){background:rgba(120,90,40,.06)}
+.ctable tbody tr:active{background:rgba(108,191,62,.22)}
+.ctable td{padding:6px 8px;vertical-align:middle;border-bottom:1px solid var(--line);color:var(--ink)}
+.c-plant{display:flex;align-items:center;gap:7px;min-width:136px}
+.c-plant .art{position:relative;width:28px;height:28px;flex:0 0 auto;border-radius:6px;border:1.5px solid var(--frame)}
+.c-plant b{display:block;font-family:var(--font-d);font-size:12px;line-height:1.2;font-weight:400}
+.c-plant i{display:block;font-style:normal;font-size:9.5px;color:var(--ink-soft);line-height:1.2}
+.c-num{font-family:var(--font-n);white-space:nowrap;text-align:right}
+.c-tier span{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;font-family:var(--font-n);font-size:10px;color:#fff}
+.c-fam{white-space:nowrap}
+.c-fam i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:1px}
+.c-desc{color:var(--ink-soft);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:757px){
+  .c-acq,.c-role,.c-desc,.c-fam{display:none}
+  .ctable thead th:nth-child(2){display:none}
+}
+
+/* ============ 아레나 ============ */
+.arenahead{padding:14px 14px 6px}
+.sectitle{
+  font-family:var(--font-d);font-size:20px;color:#fff6de;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);
+}
+.sectitle small{font-family:var(--font-b);font-size:11.5px;color:rgba(255,246,222,.82);font-weight:400;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.rules{
+  margin:8px 14px 12px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:2px solid var(--frame);box-shadow:0 3px 0 var(--frame2),var(--shadow-panel);
+}
+.rules summary{
+  padding:12px 14px;font-family:var(--font-d);font-weight:400;font-size:13.5px;color:var(--ink);
+  cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"＋";font-family:var(--font-n);font-size:15px;color:var(--leaf)}
+.rules[open] summary::after{content:"－"}
+.rules .rbody{padding:0 14px 14px;font-size:12.5px}
+.rules ul{margin:0;padding-left:16px}
+.rules li{margin:5px 0;color:var(--ink-soft);line-height:1.55}
+.rules li b{color:var(--ink);font-weight:700}
+.arenafilter{display:flex;gap:6px;padding:0 14px 10px;flex-wrap:wrap;align-items:center}
+.arenafilter .hintline{font-size:11px;color:rgba(255,246,222,.85);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+
+.decks{display:grid;grid-template-columns:1fr;gap:13px;padding:0 14px 26px;min-width:0}
+.deck{
+  position:relative;min-width:0;overflow:hidden;border-radius:16px;padding:12px 12px 13px;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.025) 1px 2px,transparent 2px 10px),
+    linear-gradient(180deg,var(--paper-hi),var(--paper) 55%,var(--paper-lo));
+  border:2px solid var(--frame);
+  box-shadow:0 3px 0 var(--frame2),var(--shadow-panel);
+}
+.deck::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:repeating-linear-gradient(90deg,var(--board1) 0 10px,var(--board2) 10px 20px);
+  border-bottom:1.5px solid var(--frame);
+}
+.deck-head{display:flex;align-items:flex-start;gap:8px;margin-top:5px}
+.deck-titlewrap{flex:1;min-width:0}
+.deck-title{font-family:var(--font-d);font-size:18px;line-height:1.2;color:var(--ink)}
+.deck-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.dtag{
+  font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(120,90,40,.1);
+  border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap;
+}
+.dtag.tier{
+  background:linear-gradient(180deg,#f0604f,#b81f16);border-color:#7a140d;color:#fff;
+  font-family:var(--font-c);font-weight:700;letter-spacing:.03em;box-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.fav{font-size:19px;line-height:1;padding:3px;color:var(--paper-3);text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.fav[aria-pressed="true"]{color:var(--sun-2);text-shadow:0 0 8px rgba(255,196,40,.6)}
+.deck-sum{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.6;word-break:keep-all}
+
+/* 씨앗 슬롯 트레이 */
+.tray{
+  position:relative;margin-top:10px;padding:9px 7px 7px;border-radius:12px;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 9px),
+    linear-gradient(180deg,var(--board1),var(--board2) 60%,var(--board3));
+  border:2px solid var(--frame);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 2px 0 var(--frame2);
+  min-width:0;
+}
+.tray-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0}
+.tray-slots .packet{border-width:1.5px;border-radius:7px}
+.tray-slots .pk-band{height:9px;font-size:0;border-radius:4px 4px 0 0}
+.tray-slots .pk-art{margin:2px 2px 0}
+.tray-slots .pk-name{font-size:10px}
+.tray-slots .pk-plate{height:34px;padding:0 2px}
+.tray-slots .pk-en,.tray-slots .pk-tier,.tray-slots .pk-new{display:none}
+.tray-slots .pk-sun{font-size:8.5px;padding:0 4px 0 2px;top:-6px;left:-5px;gap:1px}
+.tray-slots .pk-sun svg{width:7px;height:7px}
+.tray-sum{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:7px;padding:0 2px;font-size:10.5px;color:rgba(255,246,222,.9);
+  text-shadow:0 1px 0 rgba(0,0,0,.5);
+}
+.tray-sum .own{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-n);font-size:10.5px}
+.tray-sum .own b{color:var(--sun);font-size:12px}
+.tray-sum .slotno{font-family:var(--font-c);letter-spacing:.06em;opacity:.75}
+
+.subrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;align-items:center;min-width:0}
+.sublabel{
+  font-family:var(--font-c);font-size:11px;letter-spacing:.05em;color:var(--ink-faint);
+  text-transform:uppercase;
+}
+.subchip{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 7px 2px 2px;border-radius:99px;
+  background:rgba(120,90,40,.08);border:1px solid var(--line);color:var(--ink);
+}
+.subchip .art{position:relative;width:17px;height:17px;border-radius:50%;border:1px solid var(--frame);flex:0 0 auto}
+.deck-toggle{
+  margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;
+  padding:8px;border-radius:10px;font-size:12px;font-weight:700;color:var(--leaf-2);
+  background:rgba(108,191,62,.1);border:1.5px dashed rgba(76,154,42,.55);
+}
+.deck-toggle:active{background:rgba(108,191,62,.2)}
+.deck-body{margin-top:9px;display:none}
+.deck[data-open="true"] .deck-body{display:block}
+.deck-body h5{
+  font-family:var(--font-c);font-size:11px;letter-spacing:.08em;color:var(--ink-faint);
+  margin:10px 0 5px;text-transform:uppercase;
+}
+.osteps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.osteps li{position:relative;padding-left:24px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.osteps li::before{
+  counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+  width:17px;height:17px;border-radius:50%;color:#fff;
+  background:linear-gradient(180deg,#6cbf3e,#3d8a1e);border:1px solid #2b5c12;
+  font-family:var(--font-n);font-size:9.5px;display:grid;place-items:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.3);
+}
+.tiplist{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.tiplist li{margin:4px 0}
+.deckfoot{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.btn{
+  font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper-lo));
+  border:1.5px solid var(--frame);color:var(--ink);
+  box-shadow:0 2px 0 var(--frame2);transition:transform .09s ease;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--frame2)}
+.btn.primary{
+  background:linear-gradient(180deg,#74c844,#3f8a1e);border-color:#2b5c12;color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.28);box-shadow:0 2px 0 #234a0e;
+}
+.btn.primary:active{box-shadow:0 0 0 #234a0e}
+.btn.ghost{background:transparent;border-style:dashed;border-color:var(--line);box-shadow:none;color:var(--ink-soft)}
+.decknote{
+  width:100%;margin-top:9px;min-height:54px;resize:vertical;font-size:12px;line-height:1.55;
+  background:rgba(255,255,255,.4);border:1.5px dashed var(--line);border-radius:10px;
+  padding:8px 10px;color:var(--ink);
+}
+:root[data-theme="dark"] .decknote{background:rgba(0,0,0,.25)}
+.decknote::placeholder{color:var(--ink-faint)}
+
+/* ============ 내 덱 ============ */
+.minehead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 10px;flex-wrap:wrap}
+.minedecks{display:grid;grid-template-columns:1fr;gap:13px;padding:0 14px 26px}
+.myslot{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:78px;min-width:0;padding:5px 3px;border-radius:7px;
+  background:rgba(0,0,0,.16);border:1.5px dashed rgba(255,246,222,.35);
+  color:rgba(255,246,222,.8);font-size:9.5px;text-align:center;
+}
+.myslot .plus{font-family:var(--font-n);font-size:16px;line-height:1;opacity:.9}
+
+/* ============ 시트(알마낙 상세) ============ */
+.scrim{
+  position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;
+  transition:opacity .22s ease;z-index:60;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.scrim[data-on="true"]{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  transform:translateY(103%);transition:transform .3s cubic-bezier(.22,.85,.24,1);
+  max-height:93vh;display:flex;flex-direction:column;
+  background:
+    repeating-linear-gradient(180deg,rgba(120,90,40,.035) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,var(--paper-hi),var(--paper) 40%,var(--paper-lo));
+  border-radius:20px 20px 0 0;border-top:3px solid var(--frame);
+  box-shadow:0 -20px 60px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.sheet[data-on="true"]{transform:translateY(0)}
+.sheet-inner{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:0 14px calc(26px + env(safe-area-inset-bottom,0px));min-width:0;
+}
+.grab{width:40px;height:4px;border-radius:99px;background:var(--paper-3);margin:9px auto 3px;flex:0 0 auto}
+.sheet-x{
+  position:absolute;right:11px;top:11px;z-index:5;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-family:var(--font-n);
+  color:#fff6de;background:linear-gradient(180deg,var(--board1),var(--board3));
+  border:2px solid var(--frame);box-shadow:0 2px 0 var(--frame2);
+}
+.sheet-x:active{transform:translateY(2px);box-shadow:0 0 0 var(--frame2)}
+
+/* 상세 상단 히어로 */
+.hero{
+  position:relative;display:flex;gap:12px;align-items:center;margin-top:6px;
+  padding:12px;border-radius:14px;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 22px,rgba(0,0,0,.07) 22px 44px),
+    radial-gradient(90% 120% at 20% 0%,rgba(255,255,190,.35),transparent 60%),
+    linear-gradient(180deg,#93cb4f,#6ba52f);
+  border:2px solid #3d5c1d;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.28),0 3px 0 var(--frame2);
+  color:#fff6de;
+}
+:root[data-theme="dark"] .hero{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 22px,rgba(0,0,0,.16) 22px 44px),
+  radial-gradient(90% 120% at 20% 0%,rgba(150,190,255,.16),transparent 60%),
+  linear-gradient(180deg,#20462a,#16331d)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hero{background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 22px,rgba(0,0,0,.16) 22px 44px),
+    radial-gradient(90% 120% at 20% 0%,rgba(150,190,255,.16),transparent 60%),
+    linear-gradient(180deg,#20462a,#16331d)}
+}
+.hero-art{
+  position:relative;width:106px;height:106px;flex:0 0 auto;border-radius:12px;overflow:hidden;
+  border:3px solid var(--frame);
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.85);
+  background:#cfe0a0;
+}
+.hero-meta{flex:1;min-width:0;padding-top:2px}
+.hero-seal{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:64px;height:64px;border-radius:50%;display:none;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.32);
+  border:3px double rgba(255,255,255,.6);
+  box-shadow:0 7px 16px -7px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.45);
+}
+.hero-seal b{font-family:var(--font-d);font-size:26px;line-height:1;font-weight:400}
+.hero-seal i{font-style:normal;font-family:var(--font-c);font-size:8px;letter-spacing:.18em;opacity:.95;margin-top:1px}
+.mintbadge{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  padding:2px 8px 2px 6px;border-radius:99px;font-size:10.5px;font-weight:700;
+  color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5);
+  border:1.5px solid rgba(0,0,0,.35);
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 rgba(0,0,0,.3);
+}
+.mintbadge svg{width:11px;height:11px;flex:0 0 auto}
+.hero h2{
+  font-family:var(--font-d);font-size:23px;line-height:1.1;margin-top:6px;word-break:keep-all;
+  text-shadow:0 2px 3px rgba(0,0,0,.45);
+}
+.hero-en{
+  font-family:var(--font-c);font-size:12px;letter-spacing:.04em;margin-top:3px;
+  color:rgba(255,246,222,.9);text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.hero-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.hb{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:8px;
+  font-size:10.5px;font-weight:700;background:rgba(0,0,0,.32);border:1px solid rgba(255,246,222,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);white-space:nowrap;
+}
+.hb.sun{background:linear-gradient(180deg,#ffe98b,#f5bd21);color:#4a3200;border-color:#8a5a05}
+.hb.sun svg{width:11px;height:11px}
+.hb.t{color:#fff;border-color:rgba(0,0,0,.3)}
+.cam{
+  position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:14px;cursor:pointer;
+  background:linear-gradient(180deg,#fff8e2,#e8d4a4);border:2px solid var(--frame);
+  box-shadow:0 2px 0 var(--frame2);overflow:hidden;
+}
+.cam input[type=file]{position:absolute;inset:0;opacity:0;font-size:80px;cursor:pointer}
+
+/* 스탯 스트립 */
+.statstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.stat{
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:1.5px solid var(--line);border-radius:11px;padding:7px 10px;min-width:0;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset;
+}
+.stat i{display:block;font-style:normal;font-family:var(--font-c);font-size:10px;letter-spacing:.06em;color:var(--ink-faint)}
+.stat b{display:block;font-family:var(--font-d);font-size:13px;font-weight:400;color:var(--ink);margin-top:2px;word-break:keep-all}
+
+.stars{
+  display:flex;align-items:center;gap:6px;margin-top:9px;padding:7px 10px;border-radius:10px;
+  background:rgba(255,196,40,.16);border:1px solid rgba(196,140,20,.32);
+  font-size:11.5px;color:var(--ink-soft);line-height:1.45;
+}
+.stars .s{font-family:var(--font-n);font-size:12px;color:#d08a06;letter-spacing:1px}
+
+/* 섹션 */
+.sec{
+  margin-top:9px;padding:10px 12px;border-radius:12px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:1.5px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset;
+}
+.sec h4{
+  display:flex;align-items:baseline;gap:7px;font-family:var(--font-d);font-size:14px;font-weight:400;
+  color:var(--ink);margin:0 0 4px;
+}
+.sec h4 .ey{font-family:var(--font-c);font-size:9.5px;letter-spacing:.13em;color:var(--leaf-2);opacity:.95}
+.sec p{font-size:13px;line-height:1.62;color:var(--ink);word-break:keep-all}
+.sec.dim p{color:var(--ink-soft);font-size:12.5px}
+.probox{border-left:4px solid var(--leaf)}
+.conbox{border-left:4px solid var(--danger)}
+.synbox{border-left:4px solid var(--sun-2)}
+.acqbox{border-left:4px solid var(--zombie)}
+
+/* 운용 가이드 */
+.guidebox{
+  margin-top:9px;padding:11px 12px;border-radius:13px;
+  background:linear-gradient(160deg,rgba(108,191,62,.16),var(--paper-hi));
+  border:1.5px solid rgba(76,154,42,.4);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset;
+}
+.guidebox .glabel{
+  display:inline-flex;align-items:center;gap:5px;font-family:var(--font-c);font-size:10.5px;
+  letter-spacing:.1em;color:var(--leaf-2);font-weight:700;
+}
+.tiprow{display:flex;gap:8px;align-items:flex-start;margin-top:3px}
+.tiprow p{font-size:13.5px;font-weight:600;line-height:1.5;word-break:keep-all;margin:0;color:var(--ink)}
+.guidegrid{display:grid;grid-template-columns:1fr;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.gcell{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.gcell .gk{
+  font-family:var(--font-c);font-size:10.5px;letter-spacing:.04em;font-weight:700;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap;flex:0 0 auto;
+  background:var(--paper-hi);
+}
+.gcell p{font-size:12px;line-height:1.5;word-break:keep-all;margin:0;color:var(--ink)}
+.twocol{display:grid;grid-template-columns:1fr;gap:9px;margin-top:9px}
+.twocol .sec{margin-top:0}
+
+/* 아레나 덱 링크 */
+.decklinkrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.decklink{
+  display:inline-flex;align-items:center;gap:6px;text-align:left;
+  font-size:11.5px;padding:6px 9px;border-radius:9px;
+  background:rgba(120,90,40,.08);border:1px solid var(--line);color:var(--ink);
+}
+.decklink .mini{font-family:var(--font-c);font-size:9.5px;letter-spacing:.05em;color:var(--ink-faint)}
+
+/* 사진 박스 */
+.photobox{
+  margin-top:10px;padding:11px 12px;border-radius:13px;
+  background:linear-gradient(180deg,var(--paper-hi),var(--paper));
+  border:1.5px dashed var(--line);
+}
+.photobox .ph-title{font-family:var(--font-d);font-size:13.5px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.photobox .hint{font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
+.ph-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px}
+.filebtn input[type=file]{position:absolute;inset:0;opacity:0;font-size:80px;cursor:pointer}
+
+/* 편집기 */
+.field{margin-top:12px}
+.field label{
+  display:block;font-family:var(--font-c);font-size:11px;letter-spacing:.07em;color:var(--ink-faint);
+  margin-bottom:5px;
+}
+.textinput{
+  width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--paper-hi);font-size:14px;color:var(--ink);
+  box-shadow:inset 0 1px 3px rgba(90,60,20,.12);
+}
+.textinput:focus{outline:none;border-color:var(--leaf)}
+.slotpicker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.picker-list{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.pickitem{
+  display:flex;align-items:center;gap:9px;padding:7px 5px;border-radius:10px;text-align:left;width:100%;
+}
+.pickitem:hover{background:rgba(120,90,40,.08)}
+.pickitem .art{position:relative;width:36px;height:36px;border-radius:8px;flex:0 0 auto;border:1.5px solid var(--frame)}
+.pickitem .pk-name2{flex:1;min-width:0}
+.pickitem .ko{display:block;font-family:var(--font-d);font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickitem .en{display:block;font-size:10px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickitem .sun{font-family:var(--font-n);font-size:11px;color:var(--ink-soft)}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);
+  z-index:200;max-width:86vw;text-align:center;
+  background:linear-gradient(180deg,var(--board1),var(--board3));color:#fff6de;
+  font-size:12.5px;padding:9px 15px;border-radius:99px;
+  border:2px solid var(--frame);box-shadow:0 3px 0 var(--frame2),0 10px 24px -12px rgba(0,0,0,.8);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast[data-on="true"]{opacity:1;transform:translate(-50%,0)}
+
+/* 푸터 */
+.foot{
+  margin:6px 14px 0;padding:12px 13px calc(16px + env(safe-area-inset-bottom,0px));
+  border-radius:13px;background:rgba(0,0,0,.26);border:1px solid rgba(255,246,222,.2);
+  color:rgba(255,246,222,.82);font-size:10.5px;line-height:1.7;
+}
+.foot b{color:#fff6de}
+.foot .src{margin-top:6px;opacity:.9}
+
+/* ============ 넓은 화면 ============ */
+@media (min-width:600px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px 10px}
+  .hero{padding-right:96px}
+  .hero-seal{display:flex}
+}
+@media (min-width:760px){
+  .hero-seal{width:84px;height:84px;right:22px}
+  .hero-seal b{font-size:34px}
+  .hero-seal i{font-size:9px}
+}
+@media (min-width:760px){
+  .masthead{padding-top:calc(env(safe-area-inset-top) + 16px);padding-left:20px;padding-right:20px}
+  .board{padding:16px 20px 17px}
+  .brand h1{font-size:30px}
+  .brand p{font-size:12.5px}
+  .sunmark{width:54px;height:54px}
+  .bar{padding-left:20px;padding-right:20px}
+  .rail{padding-left:20px;padding-right:20px;margin-left:-20px;margin-right:-20px}
+  .resbar,.activefilters,.grid,.tablewrap,.decks,.minedecks,.arenahead,.arenafilter,.rules{padding-left:20px;padding-right:20px}
+  .foot{margin-left:20px;margin-right:20px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:14px 12px;padding-bottom:34px}
+  .decks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .minedecks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .statstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .twocol{grid-template-columns:1fr 1fr}
+  .guidegrid{grid-template-columns:1fr 1fr;gap:10px}
+  .sheet{
+    left:50%;right:auto;bottom:auto;top:50%;width:min(760px,94vw);max-height:88vh;
+    transform:translate(-50%,-46%) scale(.97);opacity:0;border-radius:18px;
+    border:3px solid var(--frame);
+  }
+  .sheet[data-on="true"]{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .sheet.sheet--pick{width:min(560px,92vw)}
+  .grab{display:none}
+  .sheet-inner{padding-top:16px}
+  .hero-art{width:124px;height:124px}
+  .hero h2{font-size:27px}
+}
+@media (min-width:980px){
+  .dex-wrap{display:grid;grid-template-columns:216px minmax(0,1fr);gap:14px;align-items:start;padding-right:20px}
+  .dex-wrap[data-sidebar="off"]{grid-template-columns:minmax(0,1fr)}
+  .dex-wrap > *{min-width:0}
+  .filters{
+    display:block;position:sticky;top:62px;max-height:calc(100vh - 78px);overflow-y:auto;
+    padding:2px 8px 16px 20px;border-right:1px solid rgba(0,0,0,.18);
+  }
+  .filters[data-open="false"]{display:none}
+  .filters .chip{font-size:10.5px;padding:4px 8px;box-shadow:0 1px 0 var(--frame2)}
+  .filters .chiprow{gap:5px}
+  .railwrap{display:none}
+  .resbar{padding-left:0}
+  .activefilters{padding-left:0}
+  .grid{padding-left:0;padding-right:20px;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  .tablewrap{padding-left:0}
+  .decks,.minedecks{padding-left:0}
+}
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="lawn" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- ===== 헤더 ===== -->
+  <header class="masthead">
+    <div class="board">
+      <span class="nail a"></span><span class="nail b"></span><span class="nail c"></span><span class="nail d"></span>
+      <svg class="sunmark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="sunG" cx="38%" cy="32%" r="72%">
+            <stop offset="0" stop-color="#fff9d0"/><stop offset=".55" stop-color="#ffe066"/><stop offset="1" stop-color="#f5ae12"/>
+          </radialGradient>
+        </defs>
+        <g class="rays" stroke="#ffe066" stroke-width="3.6" stroke-linecap="round" fill="none">
+          <path d="M32 4.5v8M32 51.5v8M4.5 32h8M51.5 32h8M12.6 12.6l5.7 5.7M45.7 45.7l5.7 5.7M51.4 12.6l-5.7 5.7M18.3 45.7l-5.7 5.7"/>
+        </g>
+        <circle cx="32" cy="32" r="14.5" fill="url(#sunG)" stroke="#a8700a" stroke-width="1.6"/>
+        <circle cx="27" cy="27" r="3.1" fill="#fffbe0" opacity=".7"/>
+        <path d="M22.5 35.5c2.4 3.2 6 4.6 9.5 3.9" stroke="#e79a06" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <div class="brand">
+        <h1>PvZ2 도감</h1>
+        <p class="subtitle">식물 217종 전체 도감 · 아레나 덱 14종</p>
+      </div>
+      <button class="lantern" id="themeBtn" aria-label="테마 전환">🌙</button>
+      <svg class="sprig" viewBox="0 0 112 52" aria-hidden="true">
+        <path d="M6 46C30 42 52 32 78 12" stroke="#8fd35a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+        <g fill="#8fd35a" opacity=".92">
+          <ellipse cx="28" cy="38" rx="9" ry="4.4" transform="rotate(-24 28 38)"/>
+          <ellipse cx="44" cy="31" rx="9.5" ry="4.6" transform="rotate(-32 44 31)"/>
+          <ellipse cx="60" cy="23" rx="9" ry="4.3" transform="rotate(-40 60 23)"/>
+          <ellipse cx="74" cy="14" rx="7.5" ry="3.8" transform="rotate(-48 74 14)"/>
+        </g>
+        <g fill="#6fae3c" opacity=".8">
+          <ellipse cx="34" cy="45" rx="7" ry="3.4" transform="rotate(14 34 45)"/>
+          <ellipse cx="52" cy="37" rx="7.5" ry="3.6" transform="rotate(6 52 37)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plates">
+      <span class="plate">📅 자료 <b>2026-11-19</b></span>
+      <span class="plate">🎮 <b>13.6.1</b> 업데이트</span>
+      <span class="plate">✨ 신규 <b id="freshCount">28</b>종</span>
+    </div>
+  </header>
+
+  <!-- ===== 탭 ===== -->
+  <nav class="tabs" role="tablist" aria-label="보기 선택">
+    <button class="tab" role="tab" data-act="tab" data-tab="dex" aria-selected="true">
+      <span aria-hidden="true">🌱</span><span>도감</span><span class="tab-n" id="tabDexCount">217</span>
+    </button>
+    <button class="tab" role="tab" data-act="tab" data-tab="arena" aria-selected="false">
+      <span aria-hidden="true">🎯</span><span>아레나 덱</span><span class="tab-n" id="tabArenaCount">14</span>
+    </button>
+    <button class="tab" role="tab" data-act="tab" data-tab="mine" aria-selected="false">
+      <span aria-hidden="true">📖</span><span>내 덱</span><span class="tab-n" id="tabMineCount">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ===== 도감 ===== -->
+    <section id="view-dex">
+      <div class="bar">
+        <div class="searchrow">
+          <div class="searchbox">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="식물 이름 검색 (한국어·영어)" autocomplete="off" enterkeyhint="search" aria-label="식물 검색">
+          </div>
+          <button class="fbtn" id="filterBtn" data-open="false">필터 <span class="fcount" id="fcount" hidden>0</span></button>
+        </div>
+        <div class="railwrap">
+          <div class="rail" id="quickRail" role="group" aria-label="패밀리 빠른 필터"></div>
+        </div>
+      </div>
+
+      <div class="dex-wrap" data-sidebar="off">
+        <aside class="filters" id="filters" data-open="false" aria-label="필터"></aside>
+        <div class="dex-main">
+          <div class="resbar">
+            <span class="rcount" id="rescount">217종</span>
+            <div class="flexrow">
+              <div class="viewtoggle" role="group" aria-label="보기">
+                <button class="vt" data-act="view" data-view="card" aria-pressed="true">카드</button>
+                <button class="vt" data-act="view" data-view="table" aria-pressed="false">표</button>
+              </div>
+              <select class="sortsel" id="sortSel" aria-label="정렬">
+                <option value="dex">도감순 (월드 진행)</option>
+                <option value="tier">아레나 티어순</option>
+                <option value="name">이름순</option>
+                <option value="sun">햇빛 적은 순</option>
+                <option value="new">최신 추가순</option>
+              </select>
+            </div>
+          </div>
+          <div class="activefilters" id="activeFilters"></div>
+          <div class="grid" id="grid"></div>
+          <div class="tablewrap" id="tableWrap" hidden>
+            <table class="ctable">
+              <thead><tr>
+                <th>식물</th><th class="c-fam">패밀리</th><th class="c-num" style="text-align:right">햇빛</th>
+                <th class="c-num" style="text-align:right">쿨</th><th>티어</th><th class="c-role">역할</th>
+                <th class="c-acq">획득처</th><th class="c-desc">기본 능력</th>
+              </tr></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 아레나 ===== -->
+    <section id="view-arena" hidden>
+      <div class="arenahead">
+        <h2 class="sectitle">아레나 추천 덱 <small>5슬롯 · 대체 식물 · 운영 순서</small></h2>
+      </div>
+      <details class="rules">
+        <summary>아레나 규칙 30초 요약 — 덱을 짜기 전에</summary>
+        <div class="rbody">
+          <ul>
+            <li><b>5칸 중 1번은 그 주의 피처드 식물</b>로 고정된다. 나머지 4칸으로 경제·방어·딜을 구성한다.</li>
+            <li><b>점수는 좀비가 집에서 얼마나 먼 곳에서 죽었는지</b>로 정해진다. 노란 구역 100%, 빨강 60%, 파랑 40%, 갈색 20%.</li>
+            <li><b>비방어 식물이 먹히면 감점</b>, <b>햇빛 생산 식물이 먹히거나 잔디깎이를 발동하면 큰 감점</b>. 그래서 생산 식물은 반드시 최후방.</li>
+            <li><b>Buffz &amp; Bruisez</b>: 그 주에 강화/약화되는 민트 패밀리가 정해진다. 약화된 패밀리의 덱은 화력이 크게 떨어진다.</li>
+            <li>즉발·설치형은 먹히지 않아 감점 위험이 낮다. 저레벨일수록 즉발과 넉백 위주가 안전하다.</li>
+          </ul>
+        </div>
+      </details>
+      <div class="arenafilter" id="arenaFilter">
+        <button class="chip" data-act="arenafav" aria-pressed="false">★ 즐겨찾기만</button>
+        <span class="hintline">슬롯의 패킷을 누르면 도감 상세로 넘어가요</span>
+      </div>
+      <div class="decks" id="decks"></div>
+    </section>
+
+    <!-- ===== 내 덱 ===== -->
+    <section id="view-mine" hidden>
+      <div class="minehead">
+        <h2 class="sectitle">내 덱 <small>5칸 · 메모 · 즐겨찾기</small></h2>
+        <button class="btn primary" data-act="new-deck">＋ 새 덱</button>
+      </div>
+      <div class="minedecks" id="minedecks"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div><b>자료</b> · Plants vs. Zombies Wiki(plantsvszombies.wiki.gg) 「Plants (''Plants vs. Zombies 2'')」 13.6.1 업데이트 · 2026-11-19 개정판 · 총 217종(전체 수록). 식물 대표 이미지도 같은 위키에서 가져왔어요. 아레나 규칙·전략은 「Arena」·「Arena/Strategies」 문서 참고.</div>
+    <div class="src">햇빛·재충전·패밀리·비료 효과·피해량은 1레벨 기준. 아레나 티어와 운영 팁은 커뮤니티 공략을 정리한 <b>참고용</b> 평가예요. 직접 올린 내 사진은 이 미니앱에만 저장됩니다.</div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" data-on="false"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="식물 상세" data-on="false">
+  <div class="grab"></div>
+  <button class="sheet-x" data-act="close" aria-label="닫기">✕</button>
+  <div class="sheet-inner" id="sheetInner"></div>
+</div>
+<div class="sheet sheet--pick" id="pickerSheet" role="dialog" aria-modal="true" aria-label="식물 선택" data-on="false">
+  <div class="grab"></div>
+  <button class="sheet-x" data-act="close" aria-label="닫기">✕</button>
+  <div class="sheet-inner" id="pickerInner"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="plants.js"></script>
+<script src="decks.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 데이터 ================= */
+  var PLANTS = (window.PVZ_PLANTS || []).slice();
+  var DECKS = (window.PVZ_DECKS || []).slice();
+  var BY_ID = {};
+  PLANTS.forEach(function(p){ BY_ID[p.id] = p; });
+
+  var FAM_PAL = {
+    'Appease-mint':['#a6e061','#3f8f2b'],
+    'Pepper-mint':['#ffa05c','#c22f1d'],
+    'Winter-mint':['#9ee9ff','#2b7fb8'],
+    'Enlighten-mint':['#ffe486','#e09c0d'],
+    'Reinforce-mint':['#eccfa3','#96703f'],
+    'Bombard-mint':['#bb85e6','#4b1d6b'],
+    'Ail-mint':['#d3ea7c','#5f8318'],
+    'Enchant-mint':['#ffa6d4','#bf2468'],
+    'Contain-mint':['#96ded5','#1f6b66'],
+    'Enforce-mint':['#f6a074','#8c3a12'],
+    'Arma-mint':['#e2cf8c','#7a6220'],
+    'Conceal-mint':['#9a8ff5','#2a1f70'],
+    'Spear-mint':['#cfdbe6','#4a5b6b'],
+    'Fila-mint':['#ffe884','#5b34a8']
+  };
+
+  /* ================= 저장소 ================= */
+  var ls = {
+    get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set: function(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
+    del: function(k){ try{ localStorage.removeItem(k); }catch(e){} },
+    keys: function(){ var out=[]; try{ for(var i=0;i<localStorage.length;i++){ out.push(localStorage.key(i)); } }catch(e){} return out; }
+  };
+  var K = {
+    img: function(id){ return 'pvz2.img.'+id; },
+    favDeck: function(id){ return 'pvz2.fav.deck.'+id; },
+    deckNote: function(id){ return 'pvz2.decknote.'+id; },
+    mine: function(id){ return 'pvz2.mine.'+id; },
+    theme: 'pvz2.theme'
+  };
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.setAttribute('data-on','true');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.setAttribute('data-on','false'); }, 2200);
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function famPal(p){ return FAM_PAL[p.fam] || ['#a8d47a','#4a7a3a']; }
+
+  /* ================= 그림(스프라이트/사진) ================= */
+  function photoFor(id){ return ls.get(K.img(id)); }
+
+  function spriteStyle(p){
+    var SPR = window.PVZ_SPRITE;
+    if(!SPR || typeof p.si !== 'number') return '';
+    var c = p.si % SPR.cols, r = Math.floor(p.si / SPR.cols);
+    var px = (c / (SPR.cols - 1)) * 100, py = (r / (SPR.rows - 1)) * 100;
+    return 'background-image:url('+SPR.file+');'+
+           'background-size:'+(SPR.cols*100)+'% '+(SPR.rows*100)+'%;'+
+           'background-position:'+px.toFixed(4)+'% '+py.toFixed(4)+'%;';
+  }
+
+  function artHTML(p, extra){
+    var img = photoFor(p.id);
+    return '<span class="art'+(extra?' '+extra:'')+'">' +
+      (img ? '<img src="'+img+'" alt="'+esc(p.ko)+'">'
+           : '<span class="spr" style="'+spriteStyle(p)+'" role="img" aria-label="'+esc(p.ko)+' 이미지"></span>') +
+    '</span>';
+  }
+
+  function sunText(p){
+    var s = p.sun;
+    if(!s) return '—';
+    if(s === '복사') return '복사';
+    return s;
+  }
+  function sunShort(p){
+    var s = sunText(p);
+    if(s === '복사' || /^[0-9.]+$/.test(s)) return s;
+    var first = s.split('>')[0].trim();
+    return /^[0-9.]+$/.test(first) ? first + '+' : first;
+  }
+  var SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="#ffd75e"/><g stroke="#a8710a" stroke-width="2.1" stroke-linecap="round"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></g></svg>';
+
+  function sunBadge(p){
+    var s = sunText(p), short = sunShort(p);
+    return '<span class="pk-sun"'+(short !== s ? ' aria-label="햇빛 '+esc(s)+'"' : '')+'>'+SUN_SVG+esc(short)+'</span>';
+  }
+
+  /* ================= 필터 상태 ================= */
+  var state = {
+    tab: 'dex',
+    q: '',
+    sort: 'dex',
+    view: 'card',
+    f: { acq:{}, fam:{}, role:{}, tier:{}, fresh:{} },
+    arenaFav: false
+  };
+
+  var ACQ_LIST = [
+    ['starter','플레이어의 집'],['egypt','고대 이집트'],['pirate','해적의 바다'],['west','와일드 웨스트'],
+    ['frost','얼음 동굴'],['lost','잃어버린 도시'],['future','먼 미래'],['dark','암흑 시대'],
+    ['neon','네온 믹스테이프'],['jurassic','쥐라기 습지'],['beach','빅 웨이브 비치'],['modern','모던 데이'],
+    ['seed','시드 패킷'],['gem','프리미엄·보석'],['cash','프리미엄·현금'],['mint','파워 민트']
+  ];
+  var ROLE_LIST = ['사격','투척','근접','방벽','생산','즉발','지원','설치','민트'];
+  var TIER_LIST = ['S','A','B','C','D'];
+  var FAM_LIST = Object.keys(FAM_PAL).map(function(f){
+    var one = PLANTS.filter(function(p){ return p.fam === f; })[0];
+    return [f, one ? one.famKo : f];
+  });
+
+  function anyF(obj){ for(var k in obj){ if(obj[k]) return true; } return false; }
+  function countF(){
+    var n = 0;
+    ['acq','fam','role','tier','fresh'].forEach(function(g){
+      for(var k in state.f[g]){ if(state.f[g][k]) n++; }
+    });
+    return n;
+  }
+
+  function chip(group, value, label, dotColor, extra){
+    var on = !!state.f[group][value];
+    var n = 0;
+    if(group === 'fresh'){ n = PLANTS.filter(function(p){ return p.fresh; }).length; }
+    else if(group === 'acq'){ n = PLANTS.filter(function(p){ return p.acq === value; }).length; }
+    else if(group === 'fam'){ n = PLANTS.filter(function(p){ return p.fam === value; }).length; }
+    else if(group === 'role'){ n = PLANTS.filter(function(p){ return p.role === value; }).length; }
+    else if(group === 'tier'){ n = PLANTS.filter(function(p){ return p.tier === value; }).length; }
+    return '<button class="chip'+(extra?' '+extra:'')+'" data-act="chip" data-group="'+group+'" data-value="'+esc(value)+'" aria-pressed="'+(on?'true':'false')+'">'+
+      (dotColor ? '<span class="cd" style="background:'+dotColor+'"></span>' : '') + esc(label) +
+      (n ? ' <span class="cn">'+n+'</span>' : '') + '</button>';
+  }
+
+  function renderFilters(){
+    var host = document.getElementById('filters');
+    var html = '';
+    html += '<div class="fgroup"><h4>획득처</h4><div class="chiprow">' +
+      ACQ_LIST.map(function(a){ return chip('acq', a[0], a[1]); }).join('') + '</div></div>';
+    html += '<div class="fgroup"><h4>민트 패밀리</h4><div class="chiprow">' +
+      FAM_LIST.map(function(f){ return chip('fam', f[0], f[1], (FAM_PAL[f[0]]||['#999','#666'])[1]); }).join('') + '</div></div>';
+    html += '<div class="fgroup"><h4>역할</h4><div class="chiprow">' +
+      ROLE_LIST.map(function(r){ return chip('role', r, r); }).join('') + '</div></div>';
+    html += '<div class="fgroup"><h4>아레나 티어</h4><div class="chiprow">' +
+      TIER_LIST.map(function(t){ return chip('tier', t, t+'티어') }).join('') + '</div></div>';
+    html += '<div class="fgroup"><h4>기타</h4><div class="chiprow">' +
+      chip('fresh','1','✨ 2024~26 신규') + '</div></div>';
+    html += '<button class="resetall" data-act="clear-filters">✕ 필터 초기화</button>';
+    host.innerHTML = html;
+    syncChips();
+  }
+
+  function renderRail(){
+    var host = document.getElementById('quickRail');
+    var famOn = anyF(state.f.fam);
+    var html = '<button class="chip" data-act="allfam" aria-pressed="'+(famOn?'false':'true')+'">전체</button>';
+    html += FAM_LIST.map(function(f){
+      return chip('fam', f[0], f[1], (FAM_PAL[f[0]]||['#999','#666'])[1]);
+    }).join('');
+    html += chip('fresh','1','✨ 신규');
+    host.innerHTML = html;
+    syncChips();
+  }
+
+  function syncChips(){
+    var chips = document.querySelectorAll('[data-act="chip"]');
+    for(var i=0;i<chips.length;i++){
+      var c = chips[i], g = c.getAttribute('data-group'), v = c.getAttribute('data-value');
+      c.setAttribute('aria-pressed', state.f[g] && state.f[g][v] ? 'true' : 'false');
+    }
+    var all = document.querySelector('[data-act="allfam"]');
+    if(all) all.setAttribute('aria-pressed', anyF(state.f.fam) ? 'false' : 'true');
+  }
+
+  /* ================= 카드(씨앗 패킷) ================= */
+  function match(p){
+    if(state.q){
+      var q = state.q.toLowerCase();
+      var hay = (p.ko + ' ' + p.en + ' ' + p.famKo + ' ' + p.role).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    var f = state.f;
+    if(anyF(f.acq) && !f.acq[p.acq]) return false;
+    if(anyF(f.fam) && !f.fam[p.fam]) return false;
+    if(anyF(f.role) && !f.role[p.role]) return false;
+    if(anyF(f.tier) && !f.tier[p.tier]) return false;
+    if(anyF(f.fresh) && !p.fresh) return false;
+    return true;
+  }
+
+  function sunNum(p){
+    var n = parseFloat(p.sun);
+    return isNaN(n) ? 9999 : n;
+  }
+  function sortList(list){
+    var s = state.sort;
+    if(s === 'dex') return list;
+    return list.sort(function(a,b){
+      if(s === 'name') return a.ko.localeCompare(b.ko,'ko');
+      if(s === 'sun') return sunNum(a) - sunNum(b) || a.ko.localeCompare(b.ko,'ko');
+      if(s === 'new'){
+        var da = a.addedDate || '0000', db = b.addedDate || '0000';
+        return db.localeCompare(da) || a.ko.localeCompare(b.ko,'ko');
+      }
+      var t = 'SABCD'.indexOf(a.tier) - 'SABCD'.indexOf(b.tier);
+      return t || sunNum(a) - sunNum(b) || a.ko.localeCompare(b.ko,'ko');
+    });
+  }
+
+  function packetHTML(p, small){
+    var pal = famPal(p);
+    return '<button class="packet'+(small?' packet--sm':'')+'" data-act="plant" data-id="'+p.id+'" aria-label="'+esc(p.ko)+' 상세 보기">' +
+      sunBadge(p) +
+      '<span class="pk-tier t-'+p.tier+'">'+p.tier+'</span>' +
+      '<span class="pk-band" style="--c1:'+pal[0]+';--c2:'+pal[1]+'">'+esc(p.famKo)+'</span>' +
+      '<span class="pk-art">'+artHTML(p)+(p.fresh?'<span class="pk-new">NEW</span>':'')+'</span>' +
+      '<span class="pk-plate">' +
+        '<span class="pk-name">'+esc(p.ko)+'</span>' +
+        '<span class="pk-en">'+esc(p.en)+'</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function tierColor(t){
+    return t === 'S' ? '#d8342c' : t === 'A' ? '#e08a1e' : t === 'B' ? '#3f8fd0' : t === 'C' ? '#6f8a78' : '#98a89d';
+  }
+
+  function rowHTML(p){
+    var pal = famPal(p);
+    return '<tr data-act="plant" data-id="'+p.id+'">' +
+      '<td><span class="c-plant">'+artHTML(p)+'<span><b>'+esc(p.ko)+'</b><i>'+esc(p.en)+'</i></span></span></td>' +
+      '<td class="c-fam"><i style="background:'+pal[1]+'"></i>'+esc(p.famKo)+'</td>' +
+      '<td class="c-num">'+esc(sunShort(p))+'</td>' +
+      '<td class="c-num">'+esc(p.rc === '복사' ? '—' : p.rc)+'</td>' +
+      '<td class="c-tier"><span style="background:'+tierColor(p.tier)+'">'+p.tier+'</span></td>' +
+      '<td class="c-role">'+esc(p.role)+'</td>' +
+      '<td class="c-acq">'+esc(p.acqLabel)+'</td>' +
+      '<td class="c-desc">'+esc(p.d)+'</td>' +
+    '</tr>';
+  }
+
+  function renderDex(){
+    var list = PLANTS.filter(match);
+    sortList(list);
+    document.getElementById('rescount').innerHTML = '전체 '+PLANTS.length+'종 중 <b>'+list.length+'</b>종';
+    var g = document.getElementById('grid');
+    var tb = document.getElementById('tableBody');
+    if(!list.length){
+      g.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>조건에 맞는 식물이 없어요</b>검색어나 필터를 바꿔 보세요.<br><button class="btn primary" data-act="clear-all" style="margin-top:12px">검색어·필터 모두 지우기</button></div>';
+      tb.innerHTML = '<tr><td colspan="8" style="padding:26px 12px;text-align:center;color:var(--ink-soft)">조건에 맞는 식물이 없어요. 검색어나 필터를 바꿔 보세요.</td></tr>';
+    } else {
+      g.innerHTML = list.map(function(p){ return packetHTML(p); }).join('');
+      tb.innerHTML = list.map(rowHTML).join('');
+    }
+    g.hidden = state.view !== 'card';
+    document.getElementById('tableWrap').hidden = state.view !== 'table';
+    var n = countF();
+    var fc = document.getElementById('fcount');
+    fc.hidden = n === 0;
+    fc.textContent = n;
+
+    var af = [];
+    ['acq','fam','role','tier','fresh'].forEach(function(g2){
+      for(var k in state.f[g2]){
+        if(!state.f[g2][k]) continue;
+        var label = k;
+        if(g2 === 'acq'){ ACQ_LIST.forEach(function(a){ if(a[0]===k) label=a[1]; }); }
+        if(g2 === 'fam'){ FAM_LIST.forEach(function(f){ if(f[0]===k) label=f[1]; }); }
+        if(g2 === 'tier'){ label = k + '티어'; }
+        if(g2 === 'fresh'){ label = '✨ 2024~26 신규'; }
+        af.push('<span class="pill"><b>'+esc(label)+'</b></span>');
+      }
+    });
+    document.getElementById('activeFilters').innerHTML = af.length ? af.join('') : '';
+  }
+
+  /* ================= 알마낙 상세 ================= */
+  var sheetStack = [];
+  function openSheet(kind, html){
+    var id = kind === 'picker' ? 'pickerSheet' : 'sheet';
+    var el = document.getElementById(id);
+    document.getElementById(kind === 'picker' ? 'pickerInner' : 'sheetInner').innerHTML = html;
+    el.setAttribute('data-on','true');
+    document.getElementById('scrim').setAttribute('data-on','true');
+    document.body.style.overflow = 'hidden';
+    if(sheetStack[sheetStack.length - 1] !== kind) sheetStack.push(kind);
+  }
+  function closeTopSafe(){
+    var kind = sheetStack.pop();
+    if(!kind) return;
+    document.getElementById(kind === 'picker' ? 'pickerSheet' : 'sheet').setAttribute('data-on','false');
+    if(!sheetStack.length){
+      document.getElementById('scrim').setAttribute('data-on','false');
+      document.body.style.overflow = '';
+    }
+  }
+  function closeAll(){ while(sheetStack.length) closeTopSafe(); }
+
+  var TIER_STARS = {S:5, A:4, B:3, C:2, D:1};
+  var TIER_USE = {
+    S:'1티어, 거의 모든 덱에 채용되는 핵심',
+    A:'상위권 — 주력 또는 상황별 핵심',
+    B:'중위권 — 특정 덱·조건에서 채용',
+    C:'하위권 — 초반·특정 용도',
+    D:'비추천 — 다른 식물로 대체 권장'
+  };
+
+  function decksWith(pid){
+    var main = [], sub = [];
+    DECKS.forEach(function(d){
+      if(d.plants.indexOf(pid) >= 0) main.push(d);
+      else if((d.subs||[]).indexOf(pid) >= 0) sub.push(d);
+    });
+    return { main: main, sub: sub };
+  }
+
+  function mintBadge(p){
+    var pal = famPal(p);
+    return '<span class="mintbadge" style="--c1:'+pal[0]+';--c2:'+pal[1]+'">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3C10.5 3 4 8.6 4 16c0 2 .9 3.6 1.6 4.6.5-5.2 3.1-8.9 7.6-11.6-3.4 3.3-5.2 7.2-5.5 12.4C17 23 21 15.4 21 3z" fill="#fff" opacity=".96"/></svg>' +
+      esc(p.famKo) + '</span>';
+  }
+
+  function openDetail(pid){
+    var p = BY_ID[pid];
+    if(!p) return;
+    var rel = decksWith(pid);
+    var dchip = function(d, isSub){
+      return '<button class="decklink" data-act="goto-deck" data-deck="'+d.id+'">'+
+        '<span>'+esc(d.name)+'</span><span class="mini">'+(isSub?'대체':'메인')+'</span></button>';
+    };
+    var deckBlock = (rel.main.length || rel.sub.length)
+      ? '<div class="sec"><h4><span class="ey">DECKS</span>이 식물이 들어간 아레나 덱</h4><div class="decklinkrow">' +
+          rel.main.map(function(d){ return dchip(d,false); }).join('') +
+          rel.sub.map(function(d){ return dchip(d,true); }).join('') +
+        '</div></div>'
+      : '<div class="sec dim"><h4><span class="ey">DECKS</span>이 식물이 들어간 아레나 덱</h4><p>아직 추천 덱에 들어가지 않은 식물이에요. 「내 덱」에서 직접 조합해 볼 수 있어요.</p></div>';
+
+    var stars = TIER_STARS[p.tier] || 3;
+    var html =
+      '<div class="hero">' +
+        '<span class="hero-seal t-'+p.tier+'" aria-hidden="true"><b>'+p.tier+'</b><i>TIER</i></span>' +
+        '<div class="hero-art" id="heroArt">'+artHTML(p)+
+          '<label class="cam" title="내 사진 넣기">📷<input type="file" accept="image/*" data-act="upload" data-id="'+p.id+'" aria-label="내 사진 넣기"></label>' +
+        '</div>' +
+        '<div class="hero-meta">' +
+          mintBadge(p) +
+          '<h2 id="sheetTitle">'+esc(p.ko)+'</h2>' +
+          '<p class="hero-en">'+esc(p.en)+'</p>' +
+          '<div class="hero-badges">' +
+            '<span class="hb sun">'+SUN_SVG+'<span class="num">'+esc(sunText(p))+'</span> 햇빛</span>' +
+            '<span class="hb">⏱ 재충전 '+(p.rc === '복사' ? '복사' : esc(p.rc)+'초')+'</span>' +
+            '<span class="hb t t-'+p.tier+'">'+p.tier+'티어 · '+esc(p.role)+'</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="statstrip">' +
+        '<div class="stat"><i>획득처</i><b>'+esc(p.acqLabel)+'</b></div>' +
+        '<div class="stat"><i>출시 버전</i><b>'+esc(p.added ? (p.added + ' · ' + p.addedDate) : '기존 식물')+'</b></div>' +
+        '<div class="stat"><i>역할</i><b>'+esc(p.role)+'</b></div>' +
+        '<div class="stat"><i>아레나 티어</i><b>'+p.tier+'티어</b></div>' +
+      '</div>' +
+
+      '<div class="stars"><span class="s">'+'★'.repeat(stars)+'☆'.repeat(5-stars)+'</span>' +
+        '아레나 활용도 — '+esc(TIER_USE[p.tier] || '')+
+        (p.fresh ? ' <span class="pill" style="margin-left:auto">NEW '+esc(p.added)+'</span>' : '') +
+      '</div>' +
+
+      '<div class="sec"><h4><span class="ey">BASIC</span>기본 능력</h4><p>'+esc(p.d)+'</p></div>' +
+      '<div class="sec"><h4><span class="ey">SPECIAL</span>특수 능력 · 운용</h4><p>'+esc(p.sp)+'</p></div>' +
+      '<div class="sec"><h4><span class="ey">PLANT FOOD</span>비료(Plant Food) 효과</h4><p>'+esc(p.pf)+'</p></div>' +
+
+      '<div class="guidebox">' +
+        '<span class="glabel">💡 한 줄 운용</span>' +
+        '<div class="tiprow"><p>'+esc(p.tip)+'</p></div>' +
+        '<div class="guidegrid">' +
+          '<div class="gcell"><span class="gk">배치</span><p>'+esc(p.place)+'</p></div>' +
+          '<div class="gcell"><span class="gk">상대</span><p>'+esc(p.ctr)+'</p></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="twocol">' +
+        '<div class="sec probox"><h4><span class="ey">PRO</span>강점</h4><p>'+esc(p.pro)+'</p></div>' +
+        '<div class="sec conbox"><h4><span class="ey">CON</span>약점</h4><p>'+esc(p.con)+'</p></div>' +
+      '</div>' +
+      '<div class="sec synbox"><h4><span class="ey">SYNERGY</span>추천 시너지</h4><p>'+esc(p.syn)+'</p></div>' +
+      '<div class="sec acqbox dim"><h4><span class="ey">SOURCE</span>획득 방법</h4><p>'+esc(p.acqNote)+'</p></div>' +
+      deckBlock +
+      '<div class="photobox">' +
+        '<div class="ph-title">📷 내 식물 사진</div>' +
+        '<p class="hint">기본 이미지는 Plants vs. Zombies Wiki의 식물 대표 이미지를 모은 것이에요. 직접 찍거나 저장한 사진을 올리면 카드와 상세 화면이 그 사진으로 바뀌고, 초기화하면 위키 이미지로 돌아갑니다. 사진은 이 미니앱에만 저장돼요.</p>' +
+        '<div class="ph-actions">' +
+          '<span class="btn primary filebtn">사진 넣기<input type="file" accept="image/*" data-act="upload" data-id="'+p.id+'"></span>' +
+          '<button class="btn ghost" data-act="reset-photo" data-id="'+p.id+'">초기화</button>' +
+          '<span class="hint" id="phInfo" style="margin:0">'+(photoFor(p.id)?'저장된 사진이 있어요':'저장된 사진 없음')+'</span>' +
+        '</div>' +
+      '</div>';
+
+    openSheet('detail', html);
+  }
+
+  /* ================= 사진 ================= */
+  function shrinkImage(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var maxSide = 360;
+        var w = img.width, h = img.height;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var data = canvas.toDataURL('image/webp', 0.82);
+        if(data.indexOf('data:image/webp') !== 0){
+          data = canvas.toDataURL('image/jpeg', 0.82);
+        }
+        var tries = 0;
+        while(data.length > 64000 && tries < 4){
+          data = canvas.toDataURL('image/jpeg', 0.6 - tries * 0.12);
+          tries++;
+        }
+        cb(data);
+      };
+      img.onerror = function(){ cb(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ cb(null); };
+    reader.readAsDataURL(file);
+  }
+
+  function refreshAfterPhoto(pid){
+    renderDex();
+    var b = document.getElementById('heroArt');
+    if(b && BY_ID[pid]) b.innerHTML = artHTML(BY_ID[pid]) +
+      '<label class="cam" title="내 사진 넣기">📷<input type="file" accept="image/*" data-act="upload" data-id="'+pid+'" aria-label="내 사진 넣기"></label>';
+    var info = document.getElementById('phInfo');
+    if(info) info.textContent = photoFor(pid) ? '저장된 사진이 있어요' : '저장된 사진 없음';
+    renderDecks();
+    renderMine();
+  }
+
+  /* ================= 아레나 ================= */
+  function slotHTML(pid, idx){
+    if(!pid || !BY_ID[pid]){
+      return '<span class="myslot" data-act="pick" data-slot="'+(idx||0)+'"><span class="plus">＋</span><span>식물 선택</span></span>';
+    }
+    return packetHTML(BY_ID[pid], true);
+  }
+
+  function deckSun(d){
+    var total = 0, vary = false;
+    (d.plants||[]).forEach(function(id){
+      var p = BY_ID[id];
+      if(!p) return;
+      if(/^[0-9]+$/.test(p.sun)) total += parseInt(p.sun, 10);
+      else vary = true;
+    });
+    return { total: total, vary: vary };
+  }
+
+  function trayHTML(d, editable){
+    var used = (d.plants||[]).filter(function(x){ return x && BY_ID[x]; }).length;
+    var s = deckSun(d);
+    var slots = [0,1,2,3,4].map(function(i){
+      return slotHTML((d.plants||[])[i], i);
+    }).join('');
+    return '<div class="tray">' +
+      '<div class="tray-slots">'+slots+'</div>' +
+      '<div class="tray-sum">' +
+        '<span class="slotno">1번 칸 · 피처드 자리</span>' +
+        '<span class="own">'+SUN_SVG.replace('<svg','<svg width="11" height="11"')+'태양 <b>'+(s.total||0)+'</b>'+(s.vary?' + 가변':'')+' <span style="opacity:.7">· '+used+'/5칸</span></span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function deckHTML(d){
+    var isFav = ls.get(K.favDeck(d.id)) === '1';
+    var note = ls.get(K.deckNote(d.id)) || '';
+    return '<article class="deck" data-deckcard="'+d.id+'" data-open="false">' +
+      '<div class="deck-head">' +
+        '<div class="deck-titlewrap">' +
+          '<h3 class="deck-title">'+esc(d.name)+'</h3>' +
+          '<div class="deck-tags"><span class="dtag tier">'+d.tier+' TIER</span>' +
+            (d.tags||[]).map(function(t){ return '<span class="dtag">'+esc(t)+'</span>'; }).join('') +
+          '</div>' +
+        '</div>' +
+        '<button class="fav" data-act="fav" data-deck="'+d.id+'" aria-pressed="'+(isFav?'true':'false')+'" aria-label="즐겨찾기">'+(isFav?'★':'☆')+'</button>' +
+      '</div>' +
+      '<p class="deck-sum">'+esc(d.summary)+'</p>' +
+      trayHTML(d) +
+      '<div class="subrow"><span class="sublabel">대체</span>' +
+        ((d.subs||[]).map(function(pid){
+          var p = BY_ID[pid];
+          if(!p) return '';
+          return '<button class="subchip" data-act="plant" data-id="'+p.id+'">'+artHTML(p)+esc(p.ko)+'</button>';
+        }).join('') || '<span class="hint" style="font-size:11px;color:var(--ink-faint)">없음</span>') +
+      '</div>' +
+      '<button class="deck-toggle" data-act="deck-toggle" data-deck="'+d.id+'">운영 순서 · 팁 보기 ▾</button>' +
+      '<div class="deck-body">' +
+        '<h5>운영 순서</h5><ol class="osteps">' + d.order.map(function(o){ return '<li>'+esc(o)+'</li>'; }).join('') + '</ol>' +
+        '<h5>팁</h5><ul class="tiplist">' + d.tips.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('') + '</ul>' +
+      '</div>' +
+      '<textarea class="decknote" data-act="decknote" data-deck="'+d.id+'" placeholder="이 덱 메모 (예: 이번 주 Buffz는 필라민트 약화 — 스피어로 교체)" maxlength="400">'+esc(note)+'</textarea>' +
+      '<div class="deckfoot">' +
+        '<button class="btn primary" data-act="copy-deck" data-deck="'+d.id+'">내 덱으로 복사</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderDecks(){
+    var host = document.getElementById('decks');
+    var list = DECKS.filter(function(d){
+      if(!state.arenaFav) return true;
+      return ls.get(K.favDeck(d.id)) === '1';
+    });
+    host.innerHTML = list.length
+      ? list.map(deckHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><b>즐겨찾기한 덱이 없어요</b>덱 오른쪽 위 ☆를 눌러 즐겨찾기에 추가해 보세요.</div>';
+  }
+
+  /* ================= 내 덱 ================= */
+  function myDecks(){
+    var out = [];
+    ls.keys().forEach(function(k){
+      if(k.indexOf('pvz2.mine.') !== 0) return;
+      var raw = ls.get(k);
+      if(!raw) return;
+      try{
+        var d = JSON.parse(raw);
+        if(d && d.id) out.push(d);
+      }catch(e){}
+    });
+    out.sort(function(a,b){ return (b.updated||0) - (a.updated||0); });
+    return out;
+  }
+
+  function myDeckCard(d){
+    var isFav = ls.get('pvz2.fav.mine.'+d.id) === '1';
+    return '<article class="deck" data-mine="'+d.id+'">' +
+      '<div class="deck-head">' +
+        '<div class="deck-titlewrap"><h3 class="deck-title">'+esc(d.name || '내 덱')+'</h3>' +
+          '<div class="deck-tags"><span class="dtag">내 덱</span>' +
+            '<span class="dtag">'+d.plants.filter(function(x){return !!x;}).length+'/5칸</span></div>' +
+        '</div>' +
+        '<button class="fav" data-act="fav-mine" data-deck="'+d.id+'" aria-pressed="'+(isFav?'true':'false')+'" aria-label="즐겨찾기">'+(isFav?'★':'☆')+'</button>' +
+      '</div>' +
+      trayHTML(d) +
+      (d.memo ? '<p class="deck-sum" style="white-space:pre-wrap">'+esc(d.memo)+'</p>' : '') +
+      '<div class="deckfoot">' +
+        '<button class="btn" data-act="edit-deck" data-deck="'+d.id+'">편집</button>' +
+        '<button class="btn ghost" data-act="del-deck" data-deck="'+d.id+'">삭제</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderMine(){
+    var list = myDecks();
+    document.getElementById('tabMineCount').textContent = list.length;
+    var host = document.getElementById('minedecks');
+    host.innerHTML = list.length ? list.map(myDeckCard).join('')
+      : '<div class="empty" style="grid-column:1/-1"><b>아직 내 덱이 없어요</b>「＋ 새 덱」으로 5칸을 채우거나, 아레나 덱에서 「내 덱으로 복사」를 눌러 시작해 보세요.</div>';
+  }
+
+  var editing = null;
+  function blankDeck(){
+    return { id: 'd' + Date.now().toString(36), name: '', plants: [null,null,null,null,null], memo: '', updated: 0 };
+  }
+  function openEditor(deck){
+    editing = deck;
+    var html =
+      '<h2 class="hero-title" style="font-family:var(--font-d);font-size:21px;margin:12px 0 0;color:var(--ink)">'+
+        (deck.id && byMine(deck.id) ? '내 덱 편집' : '새 덱 만들기')+'</h2>' +
+      '<div class="field"><label for="deckName">덱 이름</label>' +
+        '<input class="textinput" id="deckName" maxlength="30" placeholder="예: 이번 주 포크라 덱" value="'+esc(deck.name)+'"></div>' +
+      '<div class="field"><label>식물 5칸 (1번은 피처드 자리) — 칸을 눌러 바꾸기</label>' +
+        '<div class="tray" style="margin-top:0"><div class="slotpicker">' + [0,1,2,3,4].map(function(i){
+          var pid = deck.plants[i];
+          if(pid && BY_ID[pid]){
+            var p = BY_ID[pid];
+            return '<button class="packet" data-act="pick" data-slot="'+i+'">'+sunBadge(p)+
+              '<span class="pk-band" style="--c1:'+famPal(p)[0]+';--c2:'+famPal(p)[1]+'">'+esc(p.famKo)+'</span>'+
+              '<span class="pk-art">'+artHTML(p)+'</span>'+
+              '<span class="pk-plate"><span class="pk-name">'+esc(p.ko)+'</span></span></button>';
+          }
+          return '<button class="myslot" data-act="pick" data-slot="'+i+'"><span class="plus">＋</span><span>비어 있음</span></button>';
+        }).join('') + '</div></div></div>' +
+      '<div class="field"><label for="deckMemo">메모 (선택)</label>' +
+        '<textarea class="textinput" id="deckMemo" rows="3" maxlength="400" placeholder="운영 메모, 이번 주 약화 패밀리, 대체 식물 등">'+esc(deck.memo)+'</textarea></div>' +
+      '<div class="deckfoot" style="margin-top:14px">' +
+        '<button class="btn primary" data-act="save-deck">저장</button>' +
+        '<button class="btn ghost" data-act="close">취소</button>' +
+      '</div>';
+    openSheet('editor', html);
+  }
+  function byMine(id){
+    return myDecks().filter(function(d){ return d.id === id; })[0];
+  }
+
+  var pickSlot = 0;
+  function openPicker(slot){
+    pickSlot = slot;
+    var html = '<h2 style="font-family:var(--font-d);font-size:19px;margin:12px 0 0;color:var(--ink)">식물 선택 <span style="font-family:var(--font-c);font-size:12px;color:var(--ink-faint)">'+(slot+1)+'번 칸</span></h2>' +
+      '<div class="searchbox" style="margin-top:10px">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/></svg>' +
+        '<input id="pickerQ" type="search" placeholder="이름 검색" autocomplete="off">' +
+      '</div>' +
+      '<div class="picker-list" id="pickerList"></div>';
+    openSheet('picker', html);
+    renderPicker('');
+    var input = document.getElementById('pickerQ');
+    if(input) input.addEventListener('input', function(){ renderPicker(this.value); });
+  }
+  function renderPicker(q){
+    var host = document.getElementById('pickerList');
+    if(!host) return;
+    q = (q || '').toLowerCase();
+    var list = PLANTS.filter(function(p){
+      if(!q) return true;
+      return (p.ko + ' ' + p.en).toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 60);
+    host.innerHTML = list.map(function(p){
+      return '<button class="pickitem" data-act="pick-plant" data-id="'+p.id+'">' + artHTML(p) +
+        '<span class="pk-name2"><span class="ko">'+esc(p.ko)+'</span><span class="en">'+esc(p.en)+' · '+esc(p.famKo)+'</span></span>' +
+        '<span class="sun">'+esc(sunText(p))+'</span></button>';
+    }).join('');
+  }
+
+  /* ================= 탭 ================= */
+  function setTab(tab){
+    state.tab = tab;
+    [['dex','view-dex'],['arena','view-arena'],['mine','view-mine']].forEach(function(t){
+      var on = t[0] === tab;
+      document.getElementById(t[1]).hidden = !on;
+      var btn = document.querySelector('.tab[data-tab="'+t[0]+'"]');
+      if(btn) btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(tab === 'arena') renderDecks();
+    if(tab === 'mine') renderMine();
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= 이벤트 ================= */
+  document.addEventListener('click', function(ev){
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!el) return;
+    var act = el.getAttribute('data-act');
+
+    if(el.classList.contains('packet')){
+      el.classList.remove('pinch');
+      void el.offsetWidth;
+      el.classList.add('pinch');
+      setTimeout(function(){ el.classList.remove('pinch'); }, 220);
+    }
+
+    if(act === 'tab'){ closeAll(); setTab(el.getAttribute('data-tab')); return; }
+    if(act === 'plant'){ openDetail(el.getAttribute('data-id')); return; }
+    if(act === 'close'){ closeTopSafe(); return; }
+    if(act === 'goto-deck'){
+      var did = el.getAttribute('data-deck');
+      closeAll();
+      setTab('arena');
+      setTimeout(function(){
+        var card = document.querySelector('[data-deckcard="'+did+'"]');
+        if(card){
+          card.setAttribute('data-open','true');
+          var tg = card.querySelector('.deck-toggle');
+          if(tg) tg.textContent = '운영 순서 · 팁 접기 ▴';
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          card.style.outline = '3px solid var(--sun)';
+          setTimeout(function(){ card.style.outline = ''; }, 1800);
+        }
+      }, 60);
+      return;
+    }
+    if(act === 'view'){
+      state.view = el.getAttribute('data-view');
+      var vts = document.querySelectorAll('.vt');
+      for(var vi=0; vi<vts.length; vi++){
+        vts[vi].setAttribute('aria-pressed', vts[vi].getAttribute('data-view') === state.view ? 'true' : 'false');
+      }
+      document.getElementById('grid').hidden = state.view !== 'card';
+      document.getElementById('tableWrap').hidden = state.view !== 'table';
+      return;
+    }
+    if(act === 'chip'){
+      var g = el.getAttribute('data-group'), v = el.getAttribute('data-value');
+      state.f[g][v] = !state.f[g][v];
+      if(!state.f[g][v]) delete state.f[g][v];
+      syncChips();
+      renderDex();
+      return;
+    }
+    if(act === 'allfam'){
+      state.f.fam = {};
+      syncChips();
+      renderDex();
+      return;
+    }
+    if(act === 'clear-filters'){
+      state.f = { acq:{}, fam:{}, role:{}, tier:{}, fresh:{} };
+      syncChips(); renderDex();
+      return;
+    }
+    if(act === 'clear-all'){
+      state.q = '';
+      var qi = document.getElementById('q');
+      if(qi) qi.value = '';
+      state.f = { acq:{}, fam:{}, role:{}, tier:{}, fresh:{} };
+      syncChips(); renderDex();
+      return;
+    }
+    if(act === 'deck-toggle'){
+      var dc = el.closest('.deck');
+      if(dc){
+        var open = dc.getAttribute('data-open') === 'true';
+        dc.setAttribute('data-open', open ? 'false' : 'true');
+        el.textContent = open ? '운영 순서 · 팁 보기 ▾' : '운영 순서 · 팁 접기 ▴';
+      }
+      return;
+    }
+    if(act === 'fav'){
+      var id = el.getAttribute('data-deck');
+      var on = ls.get(K.favDeck(id)) === '1';
+      if(on) ls.del(K.favDeck(id)); else ls.set(K.favDeck(id), '1');
+      el.setAttribute('aria-pressed', on ? 'false' : 'true');
+      el.textContent = on ? '☆' : '★';
+      if(state.arenaFav) renderDecks();
+      return;
+    }
+    if(act === 'fav-mine'){
+      var mid = el.getAttribute('data-deck');
+      var kon = ls.get('pvz2.fav.mine.'+mid) === '1';
+      if(kon) ls.del('pvz2.fav.mine.'+mid); else ls.set('pvz2.fav.mine.'+mid, '1');
+      el.setAttribute('aria-pressed', kon ? 'false' : 'true');
+      el.textContent = kon ? '☆' : '★';
+      return;
+    }
+    if(act === 'arenafav'){
+      state.arenaFav = !state.arenaFav;
+      el.setAttribute('aria-pressed', state.arenaFav ? 'true' : 'false');
+      renderDecks();
+      return;
+    }
+    if(act === 'copy-deck'){
+      var src = DECKS.filter(function(d){ return d.id === el.getAttribute('data-deck'); })[0];
+      if(!src) return;
+      var copy = blankDeck();
+      copy.name = src.name + ' (복사)';
+      copy.plants = src.plants.slice(0,5);
+      copy.memo = src.order.map(function(o,i){ return (i+1)+'. '+o; }).join('\n');
+      copy.updated = Date.now();
+      if(!ls.set(K.mine(copy.id), JSON.stringify(copy))){
+        toast('저장 공간이 부족해 저장하지 못했어요');
+        return;
+      }
+      toast('내 덱에 복사했어요');
+      setTab('mine');
+      return;
+    }
+    if(act === 'new-deck'){ openEditor(blankDeck()); return; }
+    if(act === 'edit-deck'){
+      var d2 = byMine(el.getAttribute('data-deck'));
+      if(d2) openEditor(JSON.parse(JSON.stringify(d2)));
+      return;
+    }
+    if(act === 'del-deck'){
+      var did2 = el.getAttribute('data-deck');
+      if(el.getAttribute('data-armed') === '1'){
+        ls.del(K.mine(did2));
+        closeAll();
+        renderMine();
+        toast('덱을 삭제했어요');
+      } else {
+        el.setAttribute('data-armed','1');
+        el.textContent = '정말 삭제?';
+        setTimeout(function(){ el.setAttribute('data-armed','0'); el.textContent = '삭제'; }, 3000);
+      }
+      return;
+    }
+    if(act === 'pick'){
+      openPicker(parseInt(el.getAttribute('data-slot'), 10) || 0);
+      return;
+    }
+    if(act === 'pick-plant'){
+      var pid = el.getAttribute('data-id');
+      if(editing){
+        editing.plants[pickSlot] = pid;
+      }
+      closeTopSafe();
+      if(editing) openEditor(editing);
+      return;
+    }
+    if(act === 'save-deck'){
+      if(!editing) return;
+      var nameEl = document.getElementById('deckName');
+      var memoEl = document.getElementById('deckMemo');
+      editing.name = (nameEl && nameEl.value.trim()) || '내 덱';
+      editing.memo = memoEl ? memoEl.value.slice(0,400) : '';
+      editing.updated = Date.now();
+      if(!ls.set(K.mine(editing.id), JSON.stringify(editing))){
+        toast('저장 공간이 부족해 저장하지 못했어요');
+        return;
+      }
+      editing = null;
+      closeAll();
+      renderMine();
+      setTab('mine');
+      toast('덱을 저장했어요');
+      return;
+    }
+    if(act === 'reset-photo'){
+      var rp = el.getAttribute('data-id');
+      ls.del(K.img(rp));
+      refreshAfterPhoto(rp);
+      toast('사진을 지웠어요');
+      return;
+    }
+  });
+
+  document.addEventListener('change', function(ev){
+    var t = ev.target;
+    if(t && t.getAttribute && t.getAttribute('data-act') === 'upload'){
+      var pid = t.getAttribute('data-id');
+      var file = t.files && t.files[0];
+      if(!file) return;
+      if(file.size > 12 * 1024 * 1024){ toast('12MB 이하 사진만 넣을 수 있어요'); return; }
+      shrinkImage(file, function(data){
+        if(!data){ toast('사진을 읽지 못했어요'); return; }
+        if(!ls.set(K.img(pid), data)){
+          toast('저장 공간이 부족해요 — 다른 사진을 초기화해 보세요');
+          return;
+        }
+        refreshAfterPhoto(pid);
+        toast('사진을 넣었어요');
+      });
+    }
+  });
+
+  var noteTimers = {};
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if(t && t.getAttribute && t.getAttribute('data-act') === 'decknote'){
+      var id = t.getAttribute('data-deck');
+      clearTimeout(noteTimers[id]);
+      var val = t.value;
+      noteTimers[id] = setTimeout(function(){
+        if(val.trim()) ls.set(K.deckNote(id), val.slice(0,400));
+        else ls.del(K.deckNote(id));
+      }, 400);
+    }
+    if(t && t.id === 'pickerQ'){ renderPicker(t.value); }
+  });
+
+  document.getElementById('q').addEventListener('input', function(){
+    state.q = this.value.trim();
+    renderDex();
+  });
+  document.getElementById('sortSel').addEventListener('change', function(){
+    state.sort = this.value;
+    renderDex();
+  });
+  document.getElementById('filterBtn').addEventListener('click', function(){
+    var f = document.getElementById('filters');
+    var open = f.getAttribute('data-open') === 'true';
+    f.setAttribute('data-open', open ? 'false' : 'true');
+    this.setAttribute('data-open', open ? 'false' : 'true');
+    syncSidebar();
+  });
+  function syncSidebar(){
+    var f = document.getElementById('filters');
+    var dw = document.querySelector('.dex-wrap');
+    if(!f || !dw) return;
+    dw.setAttribute('data-sidebar', f.getAttribute('data-open') === 'true' ? 'on' : 'off');
+  }
+  document.getElementById('scrim').addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeTopSafe();
+  });
+
+  /* 테마 */
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(mode){
+    var root = document.documentElement;
+    if(mode === 'dark' || mode === 'light'){
+      root.setAttribute('data-theme', mode);
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    var isDark = mode === 'dark' || (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', isDark ? '라이트 모드로' : '다크 모드로');
+    try{ sessionStorage.setItem(K.theme, mode); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = sessionStorage.getItem(K.theme); }catch(e){}
+  applyTheme(savedTheme || 'auto');
+  themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark'
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+
+  /* 반응형 표시 */
+  function setWide(){
+    if(window.innerWidth >= 760) document.documentElement.setAttribute('data-wide','');
+    else document.documentElement.removeAttribute('data-wide');
+  }
+  setWide();
+  window.addEventListener('resize', setWide);
+
+  /* 시작 */
+  (function syncLabels(){
+    var fresh = PLANTS.filter(function(p){ return p.fresh; }).length;
+    var sub = document.querySelector('.subtitle');
+    if(sub) sub.textContent = '식물 ' + PLANTS.length + '종 전체 도감 · 아레나 덱 ' + DECKS.length + '종';
+    var fc = document.getElementById('freshCount');
+    if(fc) fc.textContent = fresh;
+    document.getElementById('tabArenaCount').textContent = DECKS.length;
+    document.getElementById('tabDexCount').textContent = PLANTS.length;
+  })();
+
+  renderFilters();
+  renderRail();
+  renderDex();
+  renderDecks();
+  renderMine();
+
+  if(window.innerWidth >= 980){
+    document.getElementById('filters').setAttribute('data-open','true');
+    document.getElementById('filterBtn').setAttribute('data-open','true');
+  }
+  syncSidebar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python caches & build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Screenshots & test artifacts
+shots/
+*-shots/
+*.png.tmp
+screenshots/
+
+# Local scratch / temp
+tmp/
+temp/
+*.log
+*.bak
+*.orig
+*~
