@@ -319,6 +319,8 @@
   function pumpToasts() {
     const box = $('#toasts');
     if (!box || toastActive >= 2 || !toastQueue.length) return;
+    const ov = $('#overlay');
+    if (ov && !ov.hidden) return;   // 모달이 열려 있으면 잠시 기다린다 (가리지 않도록)
     const t = toastQueue.shift();
     toastActive++;
     const el = document.createElement('div');
@@ -329,7 +331,7 @@
     box.appendChild(el);
     setTimeout(() => {
       el.classList.add('out');
-      setTimeout(() => { el.remove(); toastActive--; pumpToasts(); }, 320);
+      setTimeout(() => { el.remove(); toastActive = Math.max(0, toastActive - 1); pumpToasts(); }, 320);
     }, 2000);
   }
 
@@ -443,6 +445,8 @@
   /* ---------------- 모달 / 수칙 수첩 ---------------- */
   function openModal(html) {
     const ov = $('#overlay');
+    const box = $('#toasts');
+    if (box) { box.innerHTML = ''; toastActive = 0; }
     ov.innerHTML = html;
     ov.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -466,6 +470,8 @@
     if (codexFromEnding && S && S.ended && S.lastEnding) {
       codexFromEnding = false;
       showEnding(S.lastEnding, true);
+    } else {
+      pumpToasts();
     }
   }
 
