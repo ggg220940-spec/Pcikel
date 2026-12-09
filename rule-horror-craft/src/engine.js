@@ -43,7 +43,7 @@
     function ac() {
       if (!ok()) return null;
       if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
-      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      if (ctx && ctx.state === 'suspended') { try { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
       return ctx;
     }
     function tone(freq, dur, type, gain, delay, glideTo) {
