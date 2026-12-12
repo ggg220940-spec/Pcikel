@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pcikel — 웹앱 런처</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e2d9;
+      --accent: #ea580c;
+      --accent-soft: #fff3eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121316;
+        --card: #1b1d22;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #2a2d35;
+        --accent: #fb923c;
+        --accent-soft: #2a1d14;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 16px 48px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { margin-bottom: 22px; }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    a.card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    a.card.featured { border-color: var(--accent); background: var(--accent-soft); }
+    .ico { font-size: 28px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    .title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .desc { font-size: 13px; color: var(--muted); }
+    footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🥒 Pcikel 웹앱 런처</h1>
+      <p class="sub">설치 없이 바로 여는 미니 웹앱 모음</p>
+    </header>
+    <main class="grid">
+      <a class="card featured" href="./quiz-multi/">
+        <div class="ico">⚔️</div>
+        <div>
+          <div class="title">복습 퀴즈실 멀티</div>
+          <div class="desc">닉네임 적고 초대 링크·방 코드로 친구들과 실시간 점수·랭킹 대결</div>
+        </div>
+      </a>
+      <a class="card" href="./quiz-app/">
+        <div class="ico">🏆</div>
+        <div>
+          <div class="title">암기과목정리 (복습 퀴즈실)</div>
+          <div class="desc">한국사2·통합사회 492문항, 오답노트, 개념·연표 총정리</div>
+        </div>
+      </a>
+      <a class="card" href="./rule-horror-craft/">
+        <div class="ico">🕯️</div>
+        <div>
+          <div class="title">밤 11시의 수칙</div>
+          <div class="desc">픽셀 RPG HUD로 즐기는 규칙괴담 추리·생존 게임 (엔딩 14종)</div>
+        </div>
+      </a>
+      <a class="card" href="./pvz2-guide/">
+        <div class="ico">🌻</div>
+        <div>
+          <div class="title">PvZ2 도감</div>
+          <div class="desc">식물 217종 공식 알마낙 도감 & 아레나 추천 덱</div>
+        </div>
+      </a>
+      <a class="card" href="./brawl-app/">
+        <div class="ico">🎮</div>
+        <div>
+          <div class="title">브롤 메타랩</div>
+          <div class="desc">브롤스타즈 브롤러·모드별 메타 & 추천 세팅</div>
+        </div>
+      </a>
+      <a class="card" href="./gacha-app/">
+        <div class="ico">🎴</div>
+        <div>
+          <div class="title">포토카드 가챠</div>
+          <div class="desc">나만의 포토카드 뽑기 연출 & 도감</div>
+        </div>
+      </a>
+      <a class="card" href="./mc-pack-studio/">
+        <div class="ico">⛏️</div>
+        <div>
+          <div class="title">리소스팩 스튜디오</div>
+          <div class="desc">마인크래프트 자바 리소스팩 텍스처·사운드 편집기</div>
+        </div>
+      </a>
+    </main>
+    <footer>
+      <a href="https://github.com/ggg220940-spec/Pcikel" target="_blank" rel="noopener">GitHub 저장소 보기</a>
+    </footer>
+  </div>
+</body>
+</html>
